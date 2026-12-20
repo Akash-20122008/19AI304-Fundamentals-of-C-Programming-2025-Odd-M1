@@ -26,7 +26,28 @@ To build a C program that prints integer, float,character, and string literals o
 ### Step 4: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int a = 25;
+    float b = 12.5f;
+    char c = 'A';
+    char d[] = "Hello World";
+
+    printf("Integer literal = %d\n", a);
+    printf("Float literal = %.1f\n", b);
+    printf("Character literal = %c\n", c);
+    printf("String literal = %s\n", d);
+
+    return 0;
+}
+
 # Output:
+Integer literal = 25
+Float literal = 12.5
+Character literal = A
+String literal = Hello World
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -57,7 +78,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 6:  
   Stop
 # Program:
+#include <stdio.h>
+
+#define PI 3.14
+#define MAX 100
+
+int main()
+{
+    const int age = 20;
+    const float radius = 5.0f;
+
+    float area = PI * radius * radius;
+
+    printf("Macro PI = %.2f\n", PI);
+    printf("Macro MAX = %d\n", MAX);
+    printf("Constant age = %d\n", age);
+    printf("Constant radius = %.2f\n", radius);
+    printf("Area = %.2f\n", area);
+
+    return 0;
+}
 # Output:
+Macro PI = 3.14
+Macro MAX = 100
+Constant age = 20
+Constant radius = 5.00
+Area = 78.50
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -81,7 +127,27 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 5:    
    Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int a = 10;
+    float b = 5.5f;
+    double c = 12.345678;
+    char d = 'A';
+
+    printf("Integer = %d\n", a);
+    printf("Float = %.1f\n", b);
+    printf("Double = %.6f\n", c);
+    printf("Character = %c\n", d);
+
+    return 0;
+}
 # Output:
+Integer = 10
+Float = 5.5
+Double = 12.345678
+Character = A
 # Result: 
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd
@@ -120,7 +186,69 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+#include <limits.h>
+
+int main()
+{
+    int a, b;
+    unsigned int x;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &a, &b) != 2)
+        return 1;
+
+    printf("\nArithmetic Operations\n");
+    printf("Addition = %lld\n", (long long)a + b);
+    printf("Subtraction = %lld\n", (long long)a - b);
+    printf("Multiplication = %lld\n", (long long)a * b);
+
+    if (b != 0)
+    {
+        printf("Division = %lld\n", (long long)a / b);
+        printf("Remainder = %lld\n", (long long)a % b);
+    }
+    else
+    {
+        printf("Division and remainder by zero are undefined.\n");
+    }
+
+    x = (unsigned int)a;
+
+    printf("\nBitwise Operations\n");
+    printf("AND = %u\n", x & (unsigned int)b);
+    printf("OR = %u\n", x | (unsigned int)b);
+    printf("XOR = %u\n", x ^ (unsigned int)b);
+
+    if (b >= 0 && b < (int)(sizeof(unsigned int) * CHAR_BIT))
+    {
+        printf("Left shift = %u\n", x << b);
+        printf("Right shift = %u\n", x >> b);
+    }
+    else
+    {
+        printf("Invalid shift count.\n");
+    }
+
+    printf("NOT of a = %u\n", ~x);
+
+    return 0;
+}
 # Output:
+Arithmetic Operations
+Addition = 7
+Subtraction = 3
+Multiplication = 10
+Division = 2
+Remainder = 1
+
+Bitwise Operations
+AND = 0
+OR = 7
+XOR = 7
+Left shift = 20
+Right shift = 1
+NOT of a = 4294967290
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -165,7 +293,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>
+
+int main()
+{
+    char ch;
+
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+
+    (ch == 'a' || ch == 'e' || ch == 'i' ||
+     ch == 'o' || ch == 'u' || ch == 'A' ||
+     ch == 'E' || ch == 'I' || ch == 'O' ||
+     ch == 'U')
+        ? printf("Vowel\n")
+        : isalpha((unsigned char)ch)
+        ? printf("Consonant\n")
+        : isdigit((unsigned char)ch)
+        ? printf("Digit\n")
+        : printf("Special Symbol\n");
+
+    return 0;
+}
 # Output:
+Enter a character: e
+Vowel
+Enter a character: B
+Consonant
+Enter a character: 5
+Digit
+Enter a character: @
+Special Symbol
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
